@@ -1,0 +1,1 @@
+ALTER TABLE "show_seats" ALTER COLUMN "booking_id" DROP NOT NULL;
