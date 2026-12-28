@@ -4,6 +4,7 @@ import { bookingTable } from "../models/bookingModal.js";
 import { showSeatTable } from "../models/showSeatModel.js";
 import { showTable } from "../models/showsModel.js";
 import { eq, inArray, and } from "drizzle-orm";
+import { verifyAuthToken } from "../middleware/auth.js";
 
 
 const bookingRoutes = Router();
@@ -16,8 +17,9 @@ class BookingError extends Error {
     }
 }
 
-bookingRoutes.post('/', async (req, res) => {
-    const { userId, showId } = req.body;
+bookingRoutes.post('/', verifyAuthToken, async (req, res) => {
+    const userId = req.user.id;
+    const { showId } = req.body;
     const seatLabels = [...new Set(req.body.seatLabels ?? [])];
 
     if (!userId || !showId || seatLabels.length === 0 || seatLabels.length > 6) {
